@@ -201,6 +201,12 @@
   a.card:hover .go .g { transform: translateX(4px); }
   .card.flag { grid-column: 1 / -1; border: 1px solid var(--a1); background: var(--card-solid); padding: 30px; }
   .card.flag h3 { font-size: 24px; }
+  .subhead { margin: 44px 0 18px; font-size: 20px; }
+  .subhead span { color: var(--muted); font-weight: 400; font-size: 15px; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.three .badge { font-size: 11px; }
+  @media (max-width: 980px) { .grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid.three .card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .grid.three { grid-template-columns: minmax(0, 1fr); } }
   .badge { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--a3); margin-bottom: 4px; }
 
   /* skills */
@@ -608,6 +614,31 @@
         <div class="tags"><span class="tag">Spring AI</span><span class="tag">OpenAI</span><span class="tag">React</span></div>
       </div>
 
+    </div>
+
+    <h3 class="subhead reveal">Apps I've shipped <span>· Android + web, offline-first</span></h3>
+    <div class="grid three">
+
+      <div class="card reveal">
+        <div class="badge">ANDROID · PWA</div>
+        <div class="head"><span class="ico gl"><svg class="g"><use href="#i-activity"/></svg></span><h3>Market Pulse</h3></div>
+        <p>Daily Indian market briefing: a <b>transparent weighted model</b> scores GIFT Nifty, US and Asia cues, India VIX, FII/DII flows, crude and USD/INR into a bullish/bearish call. IPOs with <b>GMP and apply/avoid verdicts</b>, plus stock search with charts, full fundamentals and a rule-based verdict. A scheduled <b>GitHub Actions</b> data job aggregates free sources with fallbacks; no API keys, no server.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Capacitor</span><span class="tag">GitHub Actions</span><span class="tag">Node.js</span></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="badge">ANDROID · PWA</div>
+        <div class="head"><span class="ico gl"><svg class="g"><use href="#i-database"/></svg></span><h3>Kirana Khata</h3></div>
+        <p>Billing, stock and udhaar for a small kirana shop, built for one-handed use at the counter. <b>Fully offline</b> on IndexedDB: barcode quick-sale, FIFO profit, packing units, customer-specific prices, shareable <b>A4 PDF invoices</b> and statements, UPI QR on bills, and a <b>PIN lock</b> on critical actions. Hindi/English, with unit and DB tests in CI.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">IndexedDB</span><span class="tag">PWA</span><span class="tag">Capacitor</span></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="badge">ANDROID · PWA</div>
+        <div class="head"><span class="ico gl"><svg class="g"><use href="#i-spark"/></svg></span><h3>Chuckle &amp; Chisel</h3></div>
+        <p>Memes, wisdom and code in one app: an <b>infinite meme feed</b> across 8 categories with NSFW filtered, a wall of attributed quotes by mood, a swipe-up motivation reel and bite-sized <b>Java, Spring and system design</b> lessons. Daily dose and streak, and it <b>falls back to built-in content offline</b>.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">REST APIs</span><span class="tag">Capacitor</span></div>
+      </div>
 
     </div>
   </div>
