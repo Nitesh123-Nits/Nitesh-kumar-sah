@@ -42,18 +42,21 @@
     });
   });
 
-  /* ---------- 1b. Icons: full 360° spin on click/tap, back to rest ---------- */
-  if (!reduce) {
-    document.addEventListener('click', function (e) {
-      var host = e.target.closest('.chip, .ico, .skill h3');
-      if (!host) return;
-      var icon = host.matches('.ico') ? host : host.querySelector('.ico, .g');
-      if (!icon || icon.__spinning || !icon.animate) return;
-      icon.__spinning = true;
-      var a = icon.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 750, easing: 'cubic-bezier(.45,0,.15,1)' });
-      a.onfinish = a.oncancel = function () { icon.__spinning = false; };
-    });
-  }
+  /* ---------- 1b. Icons: slow, clearly visible 360° spin on click/tap, back to rest ----------
+   * Runs even with reduced motion on: it only happens when the visitor taps, and is short. */
+  document.addEventListener('click', function (e) {
+    var host = e.target.closest('.chip, .ico, .skill h3');
+    if (!host) return;
+    var icon = host.matches('.ico') ? host : host.querySelector('.ico, .g');
+    if (!icon || icon.__spinning || !icon.animate) return;
+    icon.__spinning = true;
+    var a = icon.animate([
+      { transform: 'rotate(0deg) scale(1)' },
+      { transform: 'rotate(180deg) scale(1.22)', offset: .5 },
+      { transform: 'rotate(360deg) scale(1)' }
+    ], { duration: 1200, easing: 'cubic-bezier(.45,.05,.35,1)' });
+    a.onfinish = a.oncancel = function () { icon.__spinning = false; };
+  });
 
   /* ---------- 2. Theme switch with a circular reveal (View Transitions API) ---------- */
   var themeBtn = document.getElementById('theme');
