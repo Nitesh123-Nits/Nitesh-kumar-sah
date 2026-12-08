@@ -410,6 +410,78 @@
     .js .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
   }
+
+  /* ===== motion layer (assets/motion.js) ===== */
+  .aurora { position: fixed; inset: -12%; z-index: -1; pointer-events: none; opacity: .75; }
+  .aurora i { position: absolute; display: block; border-radius: 50%; }
+  .aurora .b1 { width: 46vmax; height: 46vmax; left: 52%; top: -10%; background: radial-gradient(circle, var(--blob1), transparent 64%); animation: drift1 24s ease-in-out infinite alternate; }
+  .aurora .b2 { width: 40vmax; height: 40vmax; left: -10%; top: 38%; background: radial-gradient(circle, var(--blob2), transparent 64%); animation: drift2 28s ease-in-out infinite alternate; }
+  .aurora .b3 { width: 34vmax; height: 34vmax; left: 60%; top: 72%; background: radial-gradient(circle, var(--blob3), transparent 64%); animation: drift1 32s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { translate: -9vmax 7vmax; scale: 1.14; } }
+  @keyframes drift2 { to { translate: 8vmax -6vmax; scale: .9; } }
+
+  /* GSAP takes over reveals when it is running */
+  .motion .reveal { opacity: 1; transform: none; transition: none; }
+  html.lenis-on, html.lenis { scroll-behavior: auto; }
+  html.lenis.lenis-stopped { overflow: hidden; }
+  .motion .grid, .motion .hero-grid { perspective: 1100px; }
+  .motion .card, .motion .codecard { transform-style: preserve-3d; will-change: transform; }
+  .motion .codecard:hover { transform: none; }
+
+  /* split text: masks get a little room for descenders */
+  h1 [class*="-mask"], h2 [class*="-mask"], .subhead [class*="-mask"] { vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .split-on .grad-text { background: none; }
+  .grad-ch { background-image: linear-gradient(100deg, var(--a1) 10%, var(--a2) 95%); background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .codecard pre .ln { display: inline-block; }
+
+  /* sliding nav pill */
+  .links { position: relative; }
+  .links a.l { z-index: 1; }
+  .nav-pill { position: absolute; left: 0; top: 0; height: 36px; width: 0; border-radius: 9px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); opacity: 0; pointer-events: none; z-index: 0;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+  @media (min-width: 601px) { .has-pill .links a.l:hover, .has-pill .links a.l.on { background: transparent; } }
+  @media (max-width: 600px) { .nav-pill { display: none; } }
+
+  /* cursor follower (fine pointers only; native cursor stays) */
+  .cursor-ring { position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none; z-index: 90; opacity: 0;
+    border: 1.5px solid color-mix(in srgb, var(--a1) 65%, transparent);
+    transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1), opacity .3s, background .3s, border-color .3s, scale .2s; }
+  html:not(.has-cursor) .cursor-ring { display: none; }
+  .cursor-live .cursor-ring { opacity: .85; }
+  .cursor-ring.hover { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: transparent; background: color-mix(in srgb, var(--a1) 14%, transparent); }
+  .cursor-live .cursor-ring.big { opacity: 0; }
+  .cursor-ring.down { scale: .82; }
+
+  /* timeline rail drawn by scroll */
+  .timeline .rail { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; transform-origin: 50% 0; pointer-events: none;
+    background: linear-gradient(to bottom, var(--a1), var(--a2)); box-shadow: 0 0 14px color-mix(in srgb, var(--a1) 70%, transparent); }
+  .job::before { transition: background .45s, box-shadow .45s, scale .45s; z-index: 1; }
+  .motion .job.lit::before { background: var(--a1); scale: 1.08; box-shadow: 0 0 0 6px color-mix(in srgb, var(--a1) 24%, transparent), 0 0 20px var(--a1); }
+
+  /* small delights */
+  .ico img { transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .chip:hover .ico img { transform: rotate(-9deg) scale(1.1); }
+  .card .head .ico { transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .card:hover .head .ico { transform: rotate(-8deg) scale(1.08); }
+  .eyebrow::before { transition: letter-spacing .4s; }
+
+  /* copy email + toast */
+  .copy { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 4px; vertical-align: middle; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; padding: 0; font-size: 15px; transition: color .2s, border-color .2s, background .2s; }
+  .copy:hover { color: var(--text); border-color: var(--a1); }
+  .copy .ok { display: none; } .copy.copied .ok { display: block; } .copy.copied .cp { display: none; }
+  .copy.copied { color: var(--ok); border-color: var(--ok); }
+  .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 95; padding: 10px 16px; border-radius: 12px; font-size: 14px; pointer-events: none;
+    background: var(--card-solid); border: 1px solid var(--line); box-shadow: 0 16px 40px -18px rgba(0,0,0,.6); color: var(--text);
+    opacity: 0; transform: translate(-50%, 18px); transition: opacity .3s, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* theme switch: circular reveal handles the animation */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora i { animation: none; }
+    .nav-pill, .toast, .copy { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -438,9 +510,14 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
 </svg>
 
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="progress"></div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="g"><use href="#i-arrow"/></svg></button>
 
@@ -448,6 +525,7 @@
   <div class="wrap">
     <a href="#top" class="brand">nitesh<span>.dev</span></a>
     <nav class="links">
+      <span class="nav-pill" aria-hidden="true"></span>
       <a class="l hide-sm" href="#experience">Experience</a>
       <a class="l hide-sm" href="#projects">Projects</a>
       <a class="l hide-sm" href="#skills">Skills</a>
@@ -478,15 +556,15 @@
 
       <div class="codecard" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i><span>nitesh.profile</span></div>
-<pre><span class="c">// who I am, in short</span>
-<span class="k">var</span> nitesh = <span class="k">new</span> <span class="f">Engineer</span>()
-  .<span class="f">role</span>(<span class="s">"Backend SDE"</span>)
-  .<span class="f">company</span>(<span class="s">"Aditya Birla Capital"</span>)
-  .<span class="f">stack</span>(<span class="s">"Java 17"</span>, <span class="s">"Spring Boot"</span>,
-         <span class="s">"Kafka"</span>, <span class="s">"Redis"</span>, <span class="s">"Kubernetes"</span>)
-  .<span class="f">basedIn</span>(<span class="s">"Navi Mumbai"</span>)
-  .<span class="f">openTo</span>(<span class="s">"SDE-2 / Senior"</span>)
-  .<span class="f">build</span>();</pre>
+<pre><span class="ln"><span class="c">// who I am, in short</span></span>
+<span class="ln"><span class="k">var</span> nitesh = <span class="k">new</span> <span class="f">Engineer</span>()</span>
+<span class="ln">  .<span class="f">role</span>(<span class="s">"Backend SDE"</span>)</span>
+<span class="ln">  .<span class="f">company</span>(<span class="s">"Aditya Birla Capital"</span>)</span>
+<span class="ln">  .<span class="f">stack</span>(<span class="s">"Java 17"</span>, <span class="s">"Spring Boot"</span>,</span>
+<span class="ln">         <span class="s">"Kafka"</span>, <span class="s">"Redis"</span>, <span class="s">"Kubernetes"</span>)</span>
+<span class="ln">  .<span class="f">basedIn</span>(<span class="s">"Navi Mumbai"</span>)</span>
+<span class="ln">  .<span class="f">openTo</span>(<span class="s">"SDE-2 / Senior"</span>)</span>
+<span class="ln">  .<span class="f">build</span>();</span></pre>
       </div>
     </div>
 
@@ -717,7 +795,7 @@
     <div class="cta reveal">
       <p class="eyebrow">contact</p>
       <h2>Let's <span class="grad-text">talk</span></h2>
-      <p class="lead">I'm looking for SDE-2 / Senior Backend Engineer roles working on Java, Spring Boot and distributed systems. Email or LinkedIn both work: <a href="mailto:sahnitesh54@gmail.com">sahnitesh54@gmail.com</a>.</p>
+      <p class="lead">I'm looking for SDE-2 / Senior Backend Engineer roles working on Java, Spring Boot and distributed systems. Email or LinkedIn both work: <a href="mailto:sahnitesh54@gmail.com">sahnitesh54@gmail.com</a><button class="copy" type="button" data-copy="sahnitesh54@gmail.com" aria-label="Copy email address"><svg class="g cp"><use href="#i-copy"/></svg><svg class="g ok"><use href="#i-check"/></svg></button></p>
       <div class="btns">
         <a class="btn primary" href="mailto:sahnitesh54@gmail.com"><svg class="g"><use href="#i-mail"/></svg> Email me</a>
         <a class="btn" href="assets/Nitesh_Kumar_Sah_Resume.pdf" download="Nitesh_Kumar_Sah_Resume.pdf"><svg class="g"><use href="#i-download"/></svg> Download Resume</a>
@@ -832,5 +910,10 @@
     });
   })();
 </script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>
