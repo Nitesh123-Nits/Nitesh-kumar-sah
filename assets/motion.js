@@ -42,6 +42,19 @@
     });
   });
 
+  /* ---------- 1b. Icons: full 360° spin on click/tap, back to rest ---------- */
+  if (!reduce) {
+    document.addEventListener('click', function (e) {
+      var host = e.target.closest('.chip, .ico, .skill h3');
+      if (!host) return;
+      var icon = host.matches('.ico') ? host : host.querySelector('.ico, .g');
+      if (!icon || icon.__spinning || !icon.animate) return;
+      icon.__spinning = true;
+      var a = icon.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 750, easing: 'cubic-bezier(.45,0,.15,1)' });
+      a.onfinish = a.oncancel = function () { icon.__spinning = false; };
+    });
+  }
+
   /* ---------- 2. Theme switch with a circular reveal (View Transitions API) ---------- */
   var themeBtn = document.getElementById('theme');
   if (themeBtn && document.startViewTransition && !reduce) {
